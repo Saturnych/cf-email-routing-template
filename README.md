@@ -35,7 +35,7 @@ Project documentation lives in [docs/](./docs/README.md). Coding agents should a
 
 Copy `.env.example` to `.env` and set these variables before deploying:
 
-- `ROUTE_ADDRESS`: The Email Routing addresses shown on the setup page. Separate multiple addresses with commas. Keep this list in sync with the email trigger addresses.
+- `ROUTE_ADDRESS`: The Email Routing addresses that invoke this Worker and that the setup page displays. Separate multiple addresses with commas. Use `*@yourdomain.com` to route every otherwise-unmatched address on that domain.
 - `FORWARD_TO`: The verified destinations that receive forwarded messages. Separate multiple addresses with commas. Each address must already be verified in Email Routing.
 - `ALLOWED_SENDERS`: A comma-separated list of sender addresses allowed to use the route. Leave it empty to accept every sender.
 
@@ -43,21 +43,11 @@ Copy `.env.example` to `.env` and set these variables before deploying:
 
 The Deploy to Cloudflare button does not prompt for these values and does not upload a local `.env` file. Replace the example addresses in the environment used for that deploy, or the Worker is published with the example defaults.
 
-Then uncomment the email trigger in `cloudflare.config.ts` and list the same routing addresses:
-
-```ts
-triggers: [
-	triggers.email({
-		addresses: ["support@company.example", "sales@company.example"],
-	}),
-],
-```
-
-Use `"*@company.example"` instead to route every otherwise-unmatched address on a domain to this Worker.
+`cloudflare.config.ts` builds the email trigger from `ROUTE_ADDRESS`. Change that variable to add, remove, or replace routing addresses. The config file itself does not need an edit.
 
 The setup page displays `ROUTE_ADDRESS` and `FORWARD_TO`, and indicates whether an allowlist exists without exposing its contents. It also warns while `ROUTE_ADDRESS` or `FORWARD_TO` is empty, or while any email setting still contains example data.
 
-The email trigger is managed by `cf`. On deployment, `cf` reconciles Email Routing rules for this Worker with the configured list. Review destructive changes carefully before accepting them.
+The email trigger is managed by `cf`. On deployment, `cf` reconciles Email Routing rules for this Worker with `ROUTE_ADDRESS`. Review destructive changes carefully before accepting them.
 
 See [docs/configuration.md](./docs/configuration.md) for env loading and [docs/routing.md](./docs/routing.md) for the handler rules.
 

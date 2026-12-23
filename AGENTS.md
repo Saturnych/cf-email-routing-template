@@ -73,23 +73,23 @@ from Wrangler memory.
 
 ## Layout
 
-| Path                              | Role                                                  |
-| --------------------------------- | ----------------------------------------------------- |
-| `src/index.ts`                    | `fetch` setup page and `email` handler                |
-| `src/addresses.ts`                | Comma-separated address parsing                       |
-| `cloudflare.config.ts`            | Worker config, text bindings, commented email trigger |
-| `wrangler.config.ts`              | Experimental assets, source maps, and types           |
-| `config/load-env.ts`              | Load `.env`, then `.env.local`                        |
-| `config/read-env.ts`              | `readEnv` and `readEnvAllowEmpty`                     |
-| `public/index.html`               | Dark setup page                                       |
-| `preview.png`                     | Screenshot of the setup page                          |
-| `test/`                           | Vitest coverage for routing and address lists         |
-| `.env.example`                    | Documented address variables                          |
-| `docs/`                           | Configuration, routing, and development docs          |
-| `AGENTS.md`                       | Instructions for coding agents                        |
-| `.cursor/rules/`                  | Cursor project rules                                  |
-| `.github/copilot-instructions.md` | GitHub Copilot repository instructions                |
-| `CLAUDE.md`                       | Claude Code instructions; imports `AGENTS.md`         |
+| Path                              | Role                                            |
+| --------------------------------- | ----------------------------------------------- |
+| `src/index.ts`                    | `fetch` setup page and `email` handler          |
+| `src/addresses.ts`                | Comma-separated address parsing                 |
+| `cloudflare.config.ts`            | Worker config, text bindings, and email trigger |
+| `wrangler.config.ts`              | Experimental assets, source maps, and types     |
+| `config/load-env.ts`              | Load `.env`, then `.env.local`                  |
+| `config/read-env.ts`              | `readEnv` and `readEnvAllowEmpty`               |
+| `public/index.html`               | Dark setup page                                 |
+| `preview.png`                     | Screenshot of the setup page                    |
+| `test/`                           | Vitest coverage for routing and address lists   |
+| `.env.example`                    | Documented address variables                    |
+| `docs/`                           | Configuration, routing, and development docs    |
+| `AGENTS.md`                       | Instructions for coding agents                  |
+| `.cursor/rules/`                  | Cursor project rules                            |
+| `.github/copilot-instructions.md` | GitHub Copilot repository instructions          |
+| `CLAUDE.md`                       | Claude Code instructions; imports `AGENTS.md`   |
 
 Node must satisfy `^22`. `.nvmrc` pins the major version.
 
@@ -97,11 +97,11 @@ Node must satisfy `^22`. `.nvmrc` pins the major version.
 
 Copy `.env.example` to `.env`. Separate multiple addresses with commas.
 
-| Variable          | Meaning                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| `ROUTE_ADDRESS`   | Routing addresses shown on the setup page. Keep them in sync with the email trigger. |
-| `FORWARD_TO`      | Verified destinations. Each inbound message is forwarded to every address.           |
-| `ALLOWED_SENDERS` | Allowed envelope senders. Leave empty to accept every sender.                        |
+| Variable          | Meaning                                                                    |
+| ----------------- | -------------------------------------------------------------------------- |
+| `ROUTE_ADDRESS`   | Routing addresses that invoke the Worker and that the setup page displays. |
+| `FORWARD_TO`      | Verified destinations. Each inbound message is forwarded to every address. |
+| `ALLOWED_SENDERS` | Allowed envelope senders. Leave empty to accept every sender.              |
 
 `cloudflare.config.ts` calls `loadProjectEnv()`, which reads `.env` and then
 `.env.local`. A variable already set in the shell overrides both files.
@@ -147,10 +147,10 @@ await Promise.all(
   into `setReject()`.
 - `message.forward()` accepts only verified Email Routing destinations.
 
-The email trigger in `cloudflare.config.ts` stays commented until real
-addresses are configured. When it is enabled, list the same addresses as
-`ROUTE_ADDRESS`. `cf` reconciles the managed Email Routing rules on deploy.
-Review destructive trigger changes before accepting them.
+The email trigger is always declared in `cloudflare.config.ts` and uses the
+parsed `ROUTE_ADDRESS` list. Do not hardcode routing addresses in the config
+file. `cf` reconciles the managed Email Routing rules on deploy. Review
+destructive trigger changes before accepting them.
 
 ## Setup page
 

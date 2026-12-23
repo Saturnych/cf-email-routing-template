@@ -37,8 +37,8 @@ page.
 
 Address lists come from `.env`:
 
-- `ROUTE_ADDRESS` — routing addresses shown on the setup page. Keep them in
-  sync with the email trigger.
+- `ROUTE_ADDRESS` — routing addresses that invoke the Worker and that the
+  setup page displays. The email trigger is built from this list.
 - `FORWARD_TO` — verified destinations. Forward each message to every
   address.
 - `ALLOWED_SENDERS` — allowed envelope senders. Leave empty to accept every

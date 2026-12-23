@@ -34,6 +34,14 @@ describe("address lists", () => {
 			),
 		).toEqual(["Owner@mailbox.example", "archive@mailbox.example"]);
 	});
+
+	it("keeps catch-all routing addresses from the same list parser", () => {
+		expect(
+			destinationAddresses(
+				" support@company.example, *@company.example, SUPPORT@company.example ",
+			),
+		).toEqual(["support@company.example", "*@company.example"]);
+	});
 });
 
 describe("env files", () => {
