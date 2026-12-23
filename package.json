@@ -35,10 +35,10 @@
 				"description": "Comma-separated Email Routing addresses shown on the setup page. Keep them in sync with the email trigger addresses."
 			},
 			"FORWARD_TO": {
-				"description": "A verified Email Routing destination address that receives forwarded messages."
+				"description": "Comma-separated verified Email Routing destination addresses that receive forwarded messages."
 			},
 			"ALLOWED_SENDERS": {
-				"description": "A comma-separated list of sender addresses allowed to use this route."
+				"description": "A comma-separated list of sender addresses allowed to use this route. Leave empty to accept every sender."
 			}
 		}
 	},
