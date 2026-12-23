@@ -1,0 +1,18 @@
+---
+description: Email handler, address parsing, and setup page behavior
+globs: src/**/*.ts, test/**/*.ts, public/**/*.html
+alwaysApply: false
+---
+
+# Routing
+
+Read `docs/routing.md` and `src/index.ts` before changing mail handling.
+
+- Reject when `destinationAddresses(env.FORWARD_TO)` is empty.
+- Compare the allowlist with `message.from` after trim and lowercase.
+- Skip the sender check when `ALLOWED_SENDERS` parses to an empty list.
+- Deduplicate destinations case-insensitively and keep the first spelling.
+- Let forwarding errors propagate. Use `setReject()` only for the permanent
+  rejections in the handler.
+- Keep `color-scheme: dark` on the setup page. If the page changes, update
+  `preview.png`.

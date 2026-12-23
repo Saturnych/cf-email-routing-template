@@ -1,0 +1,26 @@
+---
+description: Project workflow, cf CLI, address lists, and checks
+alwaysApply: true
+---
+
+# Email Routing Worker
+
+Read `AGENTS.md` before changing this project. Detailed pages are in
+`docs/`.
+
+- Use the npm scripts that call `cf`: `npm run dev`, `npm run build`,
+  `npm run deploy`, and `npm run check`. Do not add `wrangler.jsonc` or
+  `wrangler.toml`.
+- Retrieve current Cloudflare docs from
+  `https://developers.cloudflare.com/llms.txt` before changing Workers,
+  Email Routing, or `cf` behavior.
+- Keep address lists in `ROUTE_ADDRESS`, `FORWARD_TO`, and
+  `ALLOWED_SENDERS`. Separate multiple addresses with commas.
+- An explicit empty `ALLOWED_SENDERS` accepts every sender. Do not replace
+  that empty value with the example sender.
+- Forward each accepted message to every `FORWARD_TO` address with
+  `Promise.all` and one `message.forward()` call per destination.
+- Keep the dark setup page. Show whether an allowlist exists, and do not
+  render the sender addresses.
+- Run `npm test` and `npm run check` before finishing a change.
+- Do not commit `.env` or `.env.local`.

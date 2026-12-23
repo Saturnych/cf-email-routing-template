@@ -1,0 +1,18 @@
+---
+description: Environment loading, cf config, and the email trigger
+globs: cloudflare.config.ts, wrangler.config.ts, config/**/*.ts, .env.example
+alwaysApply: false
+---
+
+# Configuration
+
+Read `docs/configuration.md` before changing env loading or Worker config.
+
+- `loadProjectEnv()` reads `.env`, then `.env.local`. A shell variable
+  overrides both files. `.env.local` overrides `.env`.
+- Use `readEnv` for `ROUTE_ADDRESS` and `FORWARD_TO`. Use
+  `readEnvAllowEmpty` for `ALLOWED_SENDERS`.
+- Keep the email trigger commented until real addresses are configured.
+  When it is enabled, list the same addresses as `ROUTE_ADDRESS`.
+- Leave `wrangler.config.ts` in place. `cf` still reads it for source maps,
+  the `public` directory, and type generation.
