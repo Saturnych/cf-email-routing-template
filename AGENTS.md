@@ -89,6 +89,7 @@ from Wrangler memory.
 | `AGENTS.md`                       | Instructions for coding agents                        |
 | `.cursor/rules/`                  | Cursor project rules                                  |
 | `.github/copilot-instructions.md` | GitHub Copilot repository instructions                |
+| `CLAUDE.md`                       | Claude Code instructions; imports `AGENTS.md`         |
 
 Node must satisfy `^22`. `.nvmrc` pins the major version.
 
