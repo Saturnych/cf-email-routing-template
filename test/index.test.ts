@@ -55,6 +55,28 @@ describe("Email Routing Worker", () => {
 		expect(html).toContain("configuration-warning");
 	});
 
+	it("renders every routing address from a comma-separated list", async () => {
+		const response = await worker.fetch(
+			new Request("https://worker.test/"),
+			createEnv({
+				ALLOWED_SENDERS: "private-sender@test.invalid",
+				ASSETS: htmlAssets(`
+					<span id="route-address"></span>
+					<span id="forward-to"></span>
+					<span id="allowed-senders-state"></span>
+					<div id="configuration-warning">Configure</div>
+				`),
+				FORWARD_TO: "destination@test.invalid",
+				ROUTE_ADDRESS: "support@test.invalid, sales@test.invalid",
+			}),
+		);
+		const html = await response.text();
+
+		expect(html).toContain("support@test.invalid, sales@test.invalid");
+		expect(html).toContain("destination@test.invalid");
+		expect(html).not.toContain("configuration-warning");
+	});
+
 	it("renders configured addresses without exposing the allowlist", async () => {
 		const response = await worker.fetch(
 			new Request("https://worker.test/"),
@@ -116,6 +138,20 @@ describe("Email Routing Worker", () => {
 		const { message, forward, setReject } = createMessage();
 
 		await handleEmail(message, createEnv({ FORWARD_TO: " " }));
+
+		expect(setReject).toHaveBeenCalledWith("Email routing is not configured");
+		expect(forward).not.toHaveBeenCalled();
+	});
+
+	it("rejects email when the destination lists more than one address", async () => {
+		const { message, forward, setReject } = createMessage();
+
+		await handleEmail(
+			message,
+			createEnv({
+				FORWARD_TO: "owner@mailbox.example, other@mailbox.example",
+			}),
+		);
 
 		expect(setReject).toHaveBeenCalledWith("Email routing is not configured");
 		expect(forward).not.toHaveBeenCalled();

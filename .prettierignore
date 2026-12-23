@@ -1,0 +1,7 @@
+node_modules
+.cloudflare
+.wrangler
+coverage
+test-results
+package-lock.json
+preview.png

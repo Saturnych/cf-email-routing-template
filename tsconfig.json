@@ -7,13 +7,10 @@
 		"strict": true,
 		"noEmit": true,
 		"isolatedModules": true,
-		"skipLibCheck": true
+		"skipLibCheck": true,
+		"allowImportingTsExtensions": true,
+		"types": ["node"]
 	},
-	"include": [
-		"src/**/*.ts",
-		"cloudflare.config.ts",
-		"wrangler.config.ts",
-		".cloudflare/types"
-	],
+	"include": ["src/**/*.ts", ".cloudflare/types"],
 	"exclude": ["test", "vitest.config.ts"]
 }

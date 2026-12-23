@@ -18,7 +18,7 @@ It uses [Email Routing](https://developers.cloudflare.com/email-service/email-ro
 
 ## How it works
 
-1. Email Routing receives a message for an address declared in `cloudflare.config.ts`.
+1. Email Routing receives a message for an address listed in `ROUTE_ADDRESS`.
 2. The Worker compares the SMTP envelope sender with `ALLOWED_SENDERS`.
 3. Approved messages are forwarded to `FORWARD_TO`; all other messages are rejected.
 
@@ -31,20 +31,22 @@ The template uses TypeScript without an application framework. Its `ASSETS` bind
 
 ## Configure the Worker
 
-Set these variables in `cloudflare.config.ts` before deploying:
+Copy `.env.example` to `.env` and set these variables before deploying:
 
-- `ROUTE_ADDRESS`: The Email Routing address shown on the setup page. Keep it in sync with the email trigger addresses.
-- `FORWARD_TO`: The verified destination that receives forwarded messages.
+- `ROUTE_ADDRESS`: The Email Routing addresses shown on the setup page. Separate multiple addresses with commas. Keep this list in sync with the email trigger addresses.
+- `FORWARD_TO`: The verified destination that receives forwarded messages. Use one address.
 - `ALLOWED_SENDERS`: A comma-separated list of sender addresses allowed to use the route.
 
-The Deploy to Cloudflare button does not prompt for these values. Replace the example addresses in `cloudflare.config.ts` before using that button or running `cf deploy`.
+`cloudflare.config.ts` reads `.env`, then `.env.local`. A variable already set in the shell overrides both files. If a variable is unset, the template keeps its example address.
 
-Then uncomment the email trigger in `cloudflare.config.ts` and replace its example address:
+The Deploy to Cloudflare button does not prompt for these values and does not upload a local `.env` file. Replace the example addresses in the environment used for that deploy, or the Worker is published with the example defaults.
+
+Then uncomment the email trigger in `cloudflare.config.ts` and list the same routing addresses:
 
 ```ts
 triggers: [
 	triggers.email({
-		addresses: ["support@company.example"],
+		addresses: ["support@company.example", "sales@company.example"],
 	}),
 ],
 ```
@@ -59,6 +61,7 @@ The email trigger is managed by `cf`. On deployment, `cf` reconciles Email Routi
 
 ```sh
 npm install
+cp .env.example .env
 npm run dev
 ```
 
@@ -73,7 +76,9 @@ npm test
 npm run check
 ```
 
-`npm run check` generates Worker types, type-checks the project, and validates a deployment without uploading it.
+`npm run check` generates Worker types, type-checks the project, runs ESLint and Prettier, and validates a deployment without uploading it.
+
+GitHub Actions runs `npm test` and `npm run check` on every pull request and on every merge to `develop`.
 
 ## Deploy
 
