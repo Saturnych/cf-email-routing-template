@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseEnvFile } from "./parse-env.ts";
 
+export { readEnv, readEnvAllowEmpty } from "./read-env.ts";
+
 const shellKeys = new Set(
 	Object.entries(process.env)
 		.filter((entry): entry is [string, string] => entry[1] !== undefined)
@@ -29,9 +31,4 @@ function loadEnvFile(fileName: string): void {
 export function loadProjectEnv(): void {
 	loadEnvFile(".env");
 	loadEnvFile(".env.local");
-}
-
-export function readEnv(name: string, fallback: string): string {
-	const value = process.env[name]?.trim();
-	return value ? value : fallback;
 }

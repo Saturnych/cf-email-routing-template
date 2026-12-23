@@ -1,5 +1,9 @@
 import { bindings, defineConfig } from "cf/config";
-import { loadProjectEnv, readEnv } from "./config/load-env.ts";
+import {
+	loadProjectEnv,
+	readEnv,
+	readEnvAllowEmpty,
+} from "./config/load-env.ts";
 import { formatAddressList } from "./src/addresses.ts";
 
 loadProjectEnv();
@@ -7,9 +11,11 @@ loadProjectEnv();
 const routeAddress = formatAddressList(
 	readEnv("ROUTE_ADDRESS", "support@company.example"),
 );
-const forwardTo = readEnv("FORWARD_TO", "owner@mailbox.example");
+const forwardTo = formatAddressList(
+	readEnv("FORWARD_TO", "owner@mailbox.example"),
+);
 const allowedSenders = formatAddressList(
-	readEnv("ALLOWED_SENDERS", "trusted@partner.example"),
+	readEnvAllowEmpty("ALLOWED_SENDERS", "trusted@partner.example"),
 );
 
 export default defineConfig({

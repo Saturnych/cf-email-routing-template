@@ -143,27 +143,74 @@ describe("Email Routing Worker", () => {
 		expect(forward).not.toHaveBeenCalled();
 	});
 
-	it("rejects email when the destination lists more than one address", async () => {
+	it("forwards email to every destination in a comma-separated list", async () => {
 		const { message, forward, setReject } = createMessage();
 
 		await handleEmail(
 			message,
 			createEnv({
-				FORWARD_TO: "owner@mailbox.example, other@mailbox.example",
+				FORWARD_TO:
+					" owner@mailbox.example, other@mailbox.example, OWNER@mailbox.example ",
 			}),
 		);
 
-		expect(setReject).toHaveBeenCalledWith("Email routing is not configured");
-		expect(forward).not.toHaveBeenCalled();
+		expect(forward).toHaveBeenCalledTimes(2);
+		expect(forward).toHaveBeenCalledWith("owner@mailbox.example");
+		expect(forward).toHaveBeenCalledWith("other@mailbox.example");
+		expect(setReject).not.toHaveBeenCalled();
 	});
 
-	it("rejects email when the sender allowlist is empty", async () => {
-		const { message, forward, setReject } = createMessage();
+	it("renders every forwarding destination from a comma-separated list", async () => {
+		const response = await worker.fetch(
+			new Request("https://worker.test/"),
+			createEnv({
+				ALLOWED_SENDERS: "private-sender@test.invalid",
+				ASSETS: htmlAssets(`
+					<span id="route-address"></span>
+					<span id="forward-to"></span>
+					<span id="allowed-senders-state"></span>
+					<div id="configuration-warning">Configure</div>
+				`),
+				FORWARD_TO: "destination@test.invalid, archive@test.invalid",
+				ROUTE_ADDRESS: "support@test.invalid",
+			}),
+		);
+		const html = await response.text();
+
+		expect(html).toContain("destination@test.invalid, archive@test.invalid");
+		expect(html).not.toContain("configuration-warning");
+	});
+
+	it("forwards email from any sender when the allowlist is empty", async () => {
+		const { message, forward, setReject } = createMessage(
+			"unknown@example.com",
+		);
 
 		await handleEmail(message, createEnv({ ALLOWED_SENDERS: " , " }));
 
-		expect(setReject).toHaveBeenCalledWith("Email routing is not configured");
-		expect(forward).not.toHaveBeenCalled();
+		expect(forward).toHaveBeenCalledWith("owner@mailbox.example");
+		expect(setReject).not.toHaveBeenCalled();
+	});
+
+	it("shows no sender restrictions when the allowlist is empty", async () => {
+		const response = await worker.fetch(
+			new Request("https://worker.test/"),
+			createEnv({
+				ALLOWED_SENDERS: "",
+				ASSETS: htmlAssets(`
+					<span id="route-address"></span>
+					<span id="forward-to"></span>
+					<span id="allowed-senders-state"></span>
+					<div id="configuration-warning">Configure</div>
+				`),
+				FORWARD_TO: "destination@test.invalid",
+				ROUTE_ADDRESS: "support@test.invalid",
+			}),
+		);
+		const html = await response.text();
+
+		expect(html).toContain("No restrictions");
+		expect(html).not.toContain("configuration-warning");
 	});
 
 	it("propagates forwarding failures", async () => {

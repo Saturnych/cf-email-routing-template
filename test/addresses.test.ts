@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
 	allowedSenders,
+	destinationAddresses,
 	formatAddressList,
 	splitAddressList,
 } from "../src/addresses";
+import { readEnv, readEnvAllowEmpty } from "../config/read-env";
 import { parseEnvFile } from "../config/parse-env";
 
 describe("address lists", () => {
@@ -24,6 +26,14 @@ describe("address lists", () => {
 			...allowedSenders(" First@Example.COM, second@example.com "),
 		]).toEqual(["first@example.com", "second@example.com"]);
 	});
+
+	it("keeps each destination once", () => {
+		expect(
+			destinationAddresses(
+				" Owner@mailbox.example, archive@mailbox.example, owner@mailbox.example ",
+			),
+		).toEqual(["Owner@mailbox.example", "archive@mailbox.example"]);
+	});
 });
 
 describe("env files", () => {
@@ -40,5 +50,42 @@ ALLOWED_SENDERS='trusted@partner.example, alerts@partner.example'
 			FORWARD_TO: "owner@mailbox.example",
 			ALLOWED_SENDERS: "trusted@partner.example, alerts@partner.example",
 		});
+	});
+
+	it("keeps an explicit empty sender list instead of the example fallback", () => {
+		const previous = process.env.ALLOWED_SENDERS;
+		process.env.ALLOWED_SENDERS = "  ";
+
+		try {
+			expect(readEnv("ALLOWED_SENDERS", "trusted@partner.example")).toBe(
+				"trusted@partner.example",
+			);
+			expect(
+				readEnvAllowEmpty("ALLOWED_SENDERS", "trusted@partner.example"),
+			).toBe("");
+		} finally {
+			if (previous === undefined) {
+				delete process.env.ALLOWED_SENDERS;
+			} else {
+				process.env.ALLOWED_SENDERS = previous;
+			}
+		}
+	});
+
+	it("uses the example sender list when the variable is unset", () => {
+		const previous = process.env.ALLOWED_SENDERS;
+		delete process.env.ALLOWED_SENDERS;
+
+		try {
+			expect(
+				readEnvAllowEmpty("ALLOWED_SENDERS", "trusted@partner.example"),
+			).toBe("trusted@partner.example");
+		} finally {
+			if (previous === undefined) {
+				delete process.env.ALLOWED_SENDERS;
+			} else {
+				process.env.ALLOWED_SENDERS = previous;
+			}
+		}
 	});
 });

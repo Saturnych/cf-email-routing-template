@@ -2,13 +2,13 @@
 
 # Email Routing Worker
 
-Forward incoming email from approved senders to a verified destination address with Cloudflare Email Routing.
+Forward incoming email from approved senders to verified destination addresses with Cloudflare Email Routing.
 
 <!-- dash-content-start -->
 
-This starter uses an Email Worker to forward messages from a configurable sender allowlist to one verified destination. Its email trigger in `cloudflare.config.ts` creates and maintains the Email Routing rules that invoke the Worker.
+This starter uses an Email Worker to forward messages from a configurable sender allowlist to one or more verified destinations. Its email trigger in `cloudflare.config.ts` creates and maintains the Email Routing rules that invoke the Worker.
 
-The Worker rejects messages from unapproved senders and fails closed when its destination or allowlist is missing.
+The Worker rejects messages from unapproved senders and fails closed when its destination is missing. An empty `ALLOWED_SENDERS` list accepts every sender.
 
 It uses [Email Routing](https://developers.cloudflare.com/email-service/email-routing/) for inbound delivery, a [Workers email handler](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/) for forwarding decisions, and [Workers Assets](https://developers.cloudflare.com/workers/static-assets/) for the setup page.
 
@@ -19,25 +19,25 @@ It uses [Email Routing](https://developers.cloudflare.com/email-service/email-ro
 ## How it works
 
 1. Email Routing receives a message for an address listed in `ROUTE_ADDRESS`.
-2. The Worker compares the SMTP envelope sender with `ALLOWED_SENDERS`.
-3. Approved messages are forwarded to `FORWARD_TO`; all other messages are rejected.
+2. If `ALLOWED_SENDERS` is set, the Worker compares the SMTP envelope sender with that list. An empty list accepts every sender.
+3. Approved messages are forwarded to every address in `FORWARD_TO`; all other messages are rejected.
 
 The template uses TypeScript without an application framework. Its `ASSETS` binding serves the static setup page, while the email event handler processes incoming messages.
 
 ## Prerequisites
 
 - A domain on Cloudflare with Email Routing enabled.
-- A verified Email Routing destination address.
+- One or more verified Email Routing destination addresses.
 
 ## Configure the Worker
 
 Copy `.env.example` to `.env` and set these variables before deploying:
 
 - `ROUTE_ADDRESS`: The Email Routing addresses shown on the setup page. Separate multiple addresses with commas. Keep this list in sync with the email trigger addresses.
-- `FORWARD_TO`: The verified destination that receives forwarded messages. Use one address.
-- `ALLOWED_SENDERS`: A comma-separated list of sender addresses allowed to use the route.
+- `FORWARD_TO`: The verified destinations that receive forwarded messages. Separate multiple addresses with commas. Each address must already be verified in Email Routing.
+- `ALLOWED_SENDERS`: A comma-separated list of sender addresses allowed to use the route. Leave it empty to accept every sender.
 
-`cloudflare.config.ts` reads `.env`, then `.env.local`. A variable already set in the shell overrides both files. If a variable is unset, the template keeps its example address.
+`cloudflare.config.ts` reads `.env`, then `.env.local`. A variable already set in the shell overrides both files. If a variable is unset, the template keeps its example address. An empty `ALLOWED_SENDERS` value stays empty.
 
 The Deploy to Cloudflare button does not prompt for these values and does not upload a local `.env` file. Replace the example addresses in the environment used for that deploy, or the Worker is published with the example defaults.
 
@@ -53,7 +53,7 @@ triggers: [
 
 Use `"*@company.example"` instead to route every otherwise-unmatched address on a domain to this Worker.
 
-The setup page displays `ROUTE_ADDRESS` and `FORWARD_TO`, and indicates whether an allowlist exists without exposing its contents. It also warns while any email setting still contains example data.
+The setup page displays `ROUTE_ADDRESS` and `FORWARD_TO`, and indicates whether an allowlist exists without exposing its contents. It also warns while `ROUTE_ADDRESS` or `FORWARD_TO` is empty, or while any email setting still contains example data.
 
 The email trigger is managed by `cf`. On deployment, `cf` reconciles Email Routing rules for this Worker with the configured list. Review destructive changes carefully before accepting them.
 
@@ -86,4 +86,4 @@ GitHub Actions runs `npm test` and `npm run check` on every pull request and on 
 npm run deploy
 ```
 
-After deployment, send a message from an address in `ALLOWED_SENDERS` to one of the configured routing addresses.
+After deployment, send a message to one of the configured routing addresses. When `ALLOWED_SENDERS` is set, use an address from that list.
