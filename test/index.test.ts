@@ -52,6 +52,7 @@ describe("Email Routing Worker", () => {
 		expect(response.headers.get("content-type")).toContain("text/html");
 		const html = await response.text();
 		expect(html).toContain("Email Routing starter");
+		expect(html).toContain("color-scheme: dark");
 		expect(html).toContain("configuration-warning");
 	});
 

@@ -2,21 +2,21 @@
 	"name": "cf-email-routing-template",
 	"description": "Route incoming email to a verified destination with an Email Routing Worker.",
 	"type": "module",
-  "version": "1.0.0",
-  "private": true,
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Saturnych/cf-email-routing-template"
-  },
-  "bugs": {
-    "url": "https://github.com/Saturnych/cf-email-routing-template/issues"
-  },
-  "author": {
-    "name": "Denis Glebko",
-    "email": "saturnych@gmail.com",
-    "url": "https://github.com/Saturnych"
-  },
+	"version": "1.0.0",
+	"private": true,
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Saturnych/cf-email-routing-template"
+	},
+	"bugs": {
+		"url": "https://github.com/Saturnych/cf-email-routing-template/issues"
+	},
+	"author": {
+		"name": "Denis Glebko",
+		"email": "saturnych@gmail.com",
+		"url": "https://github.com/Saturnych"
+	},
 	"cloudflare": {
 		"label": "Email Routing Worker",
 		"products": [
@@ -70,10 +70,10 @@
 	"engines": {
 		"node": "^22"
 	},
-  "keywords": [
-    "typescript",
-    "cloudflare",
-    "cloudflare-workers",
-    "cloudflare-email"
-  ]
+	"keywords": [
+		"typescript",
+		"cloudflare",
+		"cloudflare-workers",
+		"cloudflare-email"
+	]
 }
