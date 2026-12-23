@@ -16,7 +16,7 @@ const forwardTo = formatAddressList(
 	readEnv("FORWARD_TO", "owner@mailbox.example"),
 );
 const allowedSenders = formatAddressList(
-	readEnvAllowEmpty("ALLOWED_SENDERS", "trusted@partner.example"),
+	readEnvAllowEmpty("ALLOWED_SENDERS", ""),
 );
 
 export default defineConfig({
