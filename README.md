@@ -10,7 +10,7 @@ This starter uses an Email Worker to forward messages from a configurable sender
 
 The Worker rejects messages from unapproved senders and fails closed when its destination is missing. An empty `ALLOWED_SENDERS` list accepts every sender.
 
-It uses [Email Routing](https://developers.cloudflare.com/email-service/email-routing/) for inbound delivery, a [Workers email handler](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/) for forwarding decisions, and [Workers Assets](https://developers.cloudflare.com/workers/static-assets/) for the setup page.
+It uses [Email Routing](https://developers.cloudflare.com/email-service/get-started/route-emails/) for inbound delivery, a [Workers email handler](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/) for forwarding decisions, and [Workers Assets](https://developers.cloudflare.com/workers/static-assets/) for the setup page.
 
 <!-- dash-content-end -->
 
