@@ -24,6 +24,8 @@ It uses [Email Routing](https://developers.cloudflare.com/email-service/email-ro
 
 The template uses TypeScript without an application framework. Its `ASSETS` binding serves the static setup page, while the email event handler processes incoming messages.
 
+Project documentation lives in [docs/](./docs/README.md). Coding agents should also read [AGENTS.md](./AGENTS.md) before changing this project.
+
 ## Prerequisites
 
 - A domain on Cloudflare with Email Routing enabled.
@@ -57,6 +59,8 @@ The setup page displays `ROUTE_ADDRESS` and `FORWARD_TO`, and indicates whether 
 
 The email trigger is managed by `cf`. On deployment, `cf` reconciles Email Routing rules for this Worker with the configured list. Review destructive changes carefully before accepting them.
 
+See [docs/configuration.md](./docs/configuration.md) for env loading and [docs/routing.md](./docs/routing.md) for the handler rules.
+
 ## Develop locally
 
 ```sh
@@ -79,6 +83,8 @@ npm run check
 `npm run check` generates Worker types, type-checks the project, runs ESLint and Prettier, and validates a deployment without uploading it.
 
 GitHub Actions runs `npm test` and `npm run check` on every pull request and on every merge to `develop`.
+
+See [docs/development.md](./docs/development.md) for the command list, test layout, and local email checks.
 
 ## Deploy
 
