@@ -1,18 +1,18 @@
 # Configuration
 
 Address lists come from environment variables. `cloudflare.config.ts` turns
-those lists into Worker text bindings and, when the email trigger is enabled,
-into Email Routing rules managed by `cf`.
+those lists into Worker text bindings and builds the Email Routing trigger
+from `ROUTE_ADDRESS`. Changing the addresses does not require a config edit.
 
 ## Variables
 
 Copy `.env.example` to `.env`. Separate multiple addresses with commas.
 
-| Variable          | Role                                                                                      |
-| ----------------- | ----------------------------------------------------------------------------------------- |
-| `ROUTE_ADDRESS`   | Routing addresses shown on the setup page. Keep this list in sync with the email trigger. |
-| `FORWARD_TO`      | Verified destinations that receive each forwarded message.                                |
-| `ALLOWED_SENDERS` | Envelope senders allowed to use the route. Leave the value empty to accept every sender.  |
+| Variable          | Role                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| `ROUTE_ADDRESS`   | Routing addresses that invoke the Worker and that the setup page displays.               |
+| `FORWARD_TO`      | Verified destinations that receive each forwarded message.                               |
+| `ALLOWED_SENDERS` | Envelope senders allowed to use the route. Leave the value empty to accept every sender. |
 
 Examples:
 
@@ -50,10 +50,10 @@ addresses in the environment used for that deploy.
 
 ## `cf` project files
 
-| File                   | Role                                                                                                     |
-| ---------------------- | -------------------------------------------------------------------------------------------------------- |
-| `cloudflare.config.ts` | Worker name, compatibility date, entrypoint, bindings, assets, and the optional email trigger            |
-| `wrangler.config.ts`   | Experimental settings that `cf` still reads for source maps, the `public` directory, and type generation |
+| File                   | Role                                                                                                      |
+| ---------------------- | --------------------------------------------------------------------------------------------------------- |
+| `cloudflare.config.ts` | Worker name, compatibility date, entrypoint, bindings, assets, and the email trigger from `ROUTE_ADDRESS` |
+| `wrangler.config.ts`   | Experimental settings that `cf` still reads for source maps, the `public` directory, and type generation  |
 
 Use the `cf` CLI through the npm scripts. This project does not use
 `wrangler.jsonc` or `wrangler.toml`.
@@ -64,24 +64,24 @@ before checking the setup page or a local email.
 
 ## Email trigger
 
-The trigger in `cloudflare.config.ts` stays commented until the example
-addresses are replaced. Uncomment it and list the same addresses as
-`ROUTE_ADDRESS`:
+`cloudflare.config.ts` always declares the email trigger. Its addresses are
+the parsed `ROUTE_ADDRESS` list:
 
 ```ts
 triggers: [
 	triggers.email({
-		addresses: ["support@company.example", "sales@company.example"],
+		addresses: routeAddresses,
 	}),
 ],
 ```
 
-Use `"*@company.example"` to route every otherwise-unmatched address on that
-domain to this Worker.
+Set `ROUTE_ADDRESS` to the addresses that should invoke this Worker. Use
+`*@company.example` to route every otherwise-unmatched address on that
+domain. Duplicate entries that differ only by case are kept once.
 
-On deploy, `cf` reconciles the Email Routing rules for this Worker with the
-configured list. Review a change that would remove rules before accepting
-it.
+On deploy, `cf` reconciles the Email Routing rules for this Worker with that
+list. Review a change that would remove rules before accepting it. Replace
+the example addresses in the environment before a real deploy.
 
 Each address in `FORWARD_TO` must already be verified as an Email Routing
 destination. Confirm the current verification steps in the

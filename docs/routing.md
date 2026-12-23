@@ -11,9 +11,9 @@ The handler decides whether to reject the message or forward it.
 4. When the allowlist is set, the SMTP envelope sender must be on that list.
 5. An accepted message is forwarded to every destination.
 
-`ROUTE_ADDRESS` is shown on the setup page. The email trigger, not the
-Worker, decides which inbound addresses invoke the Worker. Keep the two
-lists the same.
+`ROUTE_ADDRESS` is both the email trigger list and the list shown on the
+setup page. The Worker itself does not decide which inbound addresses invoke
+it.
 
 ## Address lists
 
