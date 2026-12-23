@@ -1,4 +1,16 @@
-import { bindings, defineConfig, triggers } from "cf/config";
+import { bindings, defineConfig } from "cf/config";
+import { loadProjectEnv, readEnv } from "./config/load-env.ts";
+import { formatAddressList } from "./src/addresses.ts";
+
+loadProjectEnv();
+
+const routeAddress = formatAddressList(
+	readEnv("ROUTE_ADDRESS", "support@company.example"),
+);
+const forwardTo = readEnv("FORWARD_TO", "owner@mailbox.example");
+const allowedSenders = formatAddressList(
+	readEnv("ALLOWED_SENDERS", "trusted@partner.example"),
+);
 
 export default defineConfig({
 	worker: {
@@ -12,13 +24,14 @@ export default defineConfig({
 			runWorkerFirst: ["/"],
 		},
 		env: {
-			ROUTE_ADDRESS: bindings.text("support@company.example"),
-			FORWARD_TO: bindings.text("owner@mailbox.example"),
-			ALLOWED_SENDERS: bindings.text("trusted@partner.example"),
+			ROUTE_ADDRESS: bindings.text(routeAddress),
+			FORWARD_TO: bindings.text(forwardTo),
+			ALLOWED_SENDERS: bindings.text(allowedSenders),
 			ASSETS: bindings.assets(),
 		},
-		// Uncomment this section after replacing the example address.
-		// Each entry creates an Email Routing rule managed by cf.
+		// Uncomment this section after replacing the example addresses in .env.
+		// Use the same comma-separated ROUTE_ADDRESS list. Each entry creates
+		// an Email Routing rule managed by cf.
 		// triggers: [
 		// 	triggers.email({
 		// 		addresses: [

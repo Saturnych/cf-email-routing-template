@@ -1,6 +1,13 @@
 # Dependencies
 /node_modules
 
+# Local environment
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
 # Cloudflare
 /.cloudflare
 /.wrangler

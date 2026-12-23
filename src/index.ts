@@ -1,16 +1,18 @@
-function allowedSenders(value: string): Set<string> {
-	return new Set(
-		value
-			.split(",")
-			.map((sender) => sender.trim().toLowerCase())
-			.filter(Boolean),
-	);
-}
+import {
+	allowedSenders,
+	formatAddressList,
+	splitAddressList,
+} from "./addresses";
 
 function needsConfiguration(values: string[]): boolean {
 	return values.some(
 		(value) => !value.trim() || /\b[a-z0-9.-]+\.example\b/i.test(value),
 	);
+}
+
+function destinationAddress(value: string): string {
+	const addresses = splitAddressList(value);
+	return addresses.length === 1 ? addresses[0] : "";
 }
 
 async function renderSetupPage(request: Request, env: Env): Promise<Response> {
@@ -19,6 +21,8 @@ async function renderSetupPage(request: Request, env: Env): Promise<Response> {
 		return response;
 	}
 
+	const routeAddress = formatAddressList(env.ROUTE_ADDRESS);
+	const forwardTo = destinationAddress(env.FORWARD_TO);
 	const sendersConfigured = allowedSenders(env.ALLOWED_SENDERS).size > 0;
 	const showWarning = needsConfiguration([
 		env.ROUTE_ADDRESS,
@@ -29,12 +33,12 @@ async function renderSetupPage(request: Request, env: Env): Promise<Response> {
 	return new HTMLRewriter()
 		.on("#route-address", {
 			element(element) {
-				element.setInnerContent(env.ROUTE_ADDRESS);
+				element.setInnerContent(routeAddress);
 			},
 		})
 		.on("#forward-to", {
 			element(element) {
-				element.setInnerContent(env.FORWARD_TO);
+				element.setInnerContent(forwardTo || env.FORWARD_TO.trim());
 			},
 		})
 		.on("#allowed-senders-state", {
@@ -58,7 +62,7 @@ export async function handleEmail(
 	message: ForwardableEmailMessage,
 	env: Env,
 ): Promise<void> {
-	const destination = env.FORWARD_TO.trim();
+	const destination = destinationAddress(env.FORWARD_TO);
 	const senders = allowedSenders(env.ALLOWED_SENDERS);
 
 	if (!destination || senders.size === 0) {
