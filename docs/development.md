@@ -23,7 +23,8 @@ npm run dev
 | `npm run lint`       | `eslint .`                                                       |
 
 `npm run check` type-checks `tsconfig.json` and `tsconfig.config.json`.
-Prettier uses tabs and a print width of 80.
+Prettier uses tabs and a print width of 80. Cursor `.mdc` rules are formatted
+as Markdown.
 
 `tsc` comes from TypeScript 7 through `@typescript/native`. The `typescript`
 package stays on the TypeScript 6 API because `typescript-eslint` uses it.

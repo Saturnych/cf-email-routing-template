@@ -1,4 +1,12 @@
 {
 	"useTabs": true,
-	"printWidth": 80
+	"printWidth": 80,
+	"overrides": [
+		{
+			"files": "*.mdc",
+			"options": {
+				"parser": "markdown"
+			}
+		}
+	]
 }

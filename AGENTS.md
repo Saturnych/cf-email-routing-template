@@ -73,20 +73,22 @@ from Wrangler memory.
 
 ## Layout
 
-| Path                   | Role                                                  |
-| ---------------------- | ----------------------------------------------------- |
-| `src/index.ts`         | `fetch` setup page and `email` handler                |
-| `src/addresses.ts`     | Comma-separated address parsing                       |
-| `cloudflare.config.ts` | Worker config, text bindings, commented email trigger |
-| `wrangler.config.ts`   | Experimental assets, source maps, and types           |
-| `config/load-env.ts`   | Load `.env`, then `.env.local`                        |
-| `config/read-env.ts`   | `readEnv` and `readEnvAllowEmpty`                     |
-| `public/index.html`    | Dark setup page                                       |
-| `preview.png`          | Screenshot of the setup page                          |
-| `test/`                | Vitest coverage for routing and address lists         |
-| `.env.example`         | Documented address variables                          |
-| `docs/`                | Configuration, routing, and development docs          |
-| `AGENTS.md`            | Instructions for coding agents                        |
+| Path                              | Role                                                  |
+| --------------------------------- | ----------------------------------------------------- |
+| `src/index.ts`                    | `fetch` setup page and `email` handler                |
+| `src/addresses.ts`                | Comma-separated address parsing                       |
+| `cloudflare.config.ts`            | Worker config, text bindings, commented email trigger |
+| `wrangler.config.ts`              | Experimental assets, source maps, and types           |
+| `config/load-env.ts`              | Load `.env`, then `.env.local`                        |
+| `config/read-env.ts`              | `readEnv` and `readEnvAllowEmpty`                     |
+| `public/index.html`               | Dark setup page                                       |
+| `preview.png`                     | Screenshot of the setup page                          |
+| `test/`                           | Vitest coverage for routing and address lists         |
+| `.env.example`                    | Documented address variables                          |
+| `docs/`                           | Configuration, routing, and development docs          |
+| `AGENTS.md`                       | Instructions for coding agents                        |
+| `.cursor/rules/`                  | Cursor project rules                                  |
+| `.github/copilot-instructions.md` | GitHub Copilot repository instructions                |
 
 Node must satisfy `^22`. `.nvmrc` pins the major version.
 

@@ -24,7 +24,7 @@ It uses [Email Routing](https://developers.cloudflare.com/email-service/email-ro
 
 The template uses TypeScript without an application framework. Its `ASSETS` binding serves the static setup page, while the email event handler processes incoming messages.
 
-Project documentation lives in [docs/](./docs/README.md). Coding agents should also read [AGENTS.md](./AGENTS.md) before changing this project.
+Project documentation lives in [docs/](./docs/README.md). Coding agents should also read [AGENTS.md](./AGENTS.md) before changing this project. Cursor uses [.cursor/rules](./.cursor/rules/project.mdc), and GitHub Copilot uses [.github/copilot-instructions.md](./.github/copilot-instructions.md).
 
 ## Prerequisites
 
