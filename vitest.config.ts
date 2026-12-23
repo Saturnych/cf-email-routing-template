@@ -5,8 +5,11 @@ export default defineConfig({
 	plugins: [
 		cloudflareTest({
 			remoteBindings: false,
-			wrangler: {
-				configPath: "./wrangler.jsonc",
+			config: true,
+			miniflare: {
+				// cloudflare.config.ts declares the assets binding; the directory
+				// lives in wrangler.config.ts and is not loaded by the test runner.
+				assets: { directory: "./public" },
 			},
 		}),
 	],

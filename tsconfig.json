@@ -7,12 +7,13 @@
 		"strict": true,
 		"noEmit": true,
 		"isolatedModules": true,
-		"skipLibCheck": true,
-		"types": [
-			"@cloudflare/workers-types/experimental",
-			"./worker-configuration.d.ts"
-		]
+		"skipLibCheck": true
 	},
-	"include": ["src/**/*.ts", "worker-configuration.d.ts"],
+	"include": [
+		"src/**/*.ts",
+		"cloudflare.config.ts",
+		"wrangler.config.ts",
+		".cloudflare/types"
+	],
 	"exclude": ["test", "vitest.config.ts"]
 }
